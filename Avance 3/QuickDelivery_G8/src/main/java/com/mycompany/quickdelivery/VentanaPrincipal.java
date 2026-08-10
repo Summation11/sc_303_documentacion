@@ -8,6 +8,7 @@ import com.mycompany.quickdelivery.modelo.EstadoPaquete;
 import com.mycompany.quickdelivery.modelo.Paquete;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.sql.SQLException;
 
 /**
  *
@@ -31,10 +32,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     modeloTabla = (DefaultTableModel) tblPaquetes.getModel();
 
     setLocationRelativeTo(null);
+    limpiarCampos();
+    try {
+
+    actualizarTabla();
+
+} catch (SQLException e) {
+
+    mostrarErrorBaseDatos(e);
+}
 }
     
-    private void actualizarTabla() {
-
+    private void actualizarTabla() throws SQLException {
+        
     modeloTabla.setRowCount(0);
 
     for (Paquete paquete : controlador.obtenerPaquetes()) {
@@ -55,6 +65,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 }
     
     private void limpiarCampos() {
+        
 
     txtId.setText("");
     txtDescripcion.setText("");
@@ -67,7 +78,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     txtId.requestFocus();
 }
+private void mostrarErrorBaseDatos(SQLException e) {
 
+    JOptionPane.showMessageDialog(
+            this,
+            "Error con la base de datos:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -394,6 +414,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.ERROR_MESSAGE
     );
 }
+    catch (SQLException e) {
+
+    mostrarErrorBaseDatos(e);
+}    
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
@@ -458,6 +482,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.ERROR_MESSAGE
     );
 }
+     catch (SQLException e) {
+
+    mostrarErrorBaseDatos(e);
+}   
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
@@ -546,6 +574,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.ERROR_MESSAGE
     );
 }
+        catch (SQLException e) {
+
+    mostrarErrorBaseDatos(e);
+}
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
@@ -600,6 +632,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             "Dato incorrecto",
             JOptionPane.ERROR_MESSAGE
     );
+}
+        catch (SQLException e) {
+
+    mostrarErrorBaseDatos(e);
 }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
