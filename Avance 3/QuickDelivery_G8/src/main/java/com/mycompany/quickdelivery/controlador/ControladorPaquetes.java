@@ -5,32 +5,28 @@
 package com.mycompany.quickdelivery.controlador;
 
 import com.mycompany.quickdelivery.modelo.EstadoPaquete;
-import com.mycompany.quickdelivery.modelo.GestorPaquetes;
 import com.mycompany.quickdelivery.modelo.Paquete;
+import com.mycompany.quickdelivery.persistencia.PaqueteDAO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
-/**
- *
- * @author Azael Valverde
- */
 public class ControladorPaquetes {
 
-    private GestorPaquetes gestorPaquetes;
+    private PaqueteDAO paqueteDAO;
 
     public ControladorPaquetes() {
-        gestorPaquetes = new GestorPaquetes();
+
+        paqueteDAO = new PaqueteDAO();
     }
 
-    public GestorPaquetes getGestorPaquetes() {
-        return gestorPaquetes;
-    }
-
-    public boolean registrarPaquete(int id,
+    public boolean registrarPaquete(
+            int id,
             String descripcion,
             double peso,
             String direccionOrigen,
             String direccionDestino,
-            String nombreDestinatario) {
+            String nombreDestinatario)
+            throws SQLException {
 
         Paquete paquete = new Paquete(
                 id,
@@ -43,23 +39,29 @@ public class ControladorPaquetes {
                 ""
         );
 
-        return gestorPaquetes.registrarPaquete(paquete);
+        return paqueteDAO.registrarPaquete(
+                paquete
+        );
     }
 
-    public Paquete buscarPaquete(int id) {
-        return gestorPaquetes.buscarPaquetePorId(id);
+    public Paquete buscarPaquete(int id)
+            throws SQLException {
+
+        return paqueteDAO.buscarPaquete(id);
     }
 
-    public boolean actualizarPaquete(int id,
+    public boolean actualizarPaquete(
+            int id,
             String descripcion,
             double peso,
             String direccionOrigen,
             String direccionDestino,
             String nombreDestinatario,
             EstadoPaquete estado,
-            String placaVehiculo) {
+            String placaVehiculo)
+            throws SQLException {
 
-        return gestorPaquetes.actualizarPaquete(
+        Paquete paquete = new Paquete(
                 id,
                 descripcion,
                 peso,
@@ -69,34 +71,21 @@ public class ControladorPaquetes {
                 estado,
                 placaVehiculo
         );
-    }
 
-    public boolean eliminarPaquete(int id) {
-        return gestorPaquetes.eliminarPaquete(id);
-    }
-
-    public boolean asignarVehiculo(int id,
-            String placaVehiculo) {
-
-        return gestorPaquetes.asignarVehiculoPaquete(
-                id,
-                placaVehiculo
+        return paqueteDAO.modificarPaquete(
+                paquete
         );
     }
 
-    public boolean marcarEntregado(int id) {
-        return gestorPaquetes.marcarPaqueteEntregado(id);
+    public boolean eliminarPaquete(int id)
+            throws SQLException {
+
+        return paqueteDAO.eliminarPaquete(id);
     }
 
-    public boolean cancelarPaquete(int id) {
-        return gestorPaquetes.cancelarPaquete(id);
-    }
+    public ArrayList<Paquete> obtenerPaquetes()
+            throws SQLException {
 
-    public ArrayList<Paquete> obtenerPaquetes() {
-        return gestorPaquetes.getListaPaquetes();
-    }
-
-    public String mostrarPaquetes() {
-        return gestorPaquetes.mostrarPaquetes();
+        return paqueteDAO.consultarPaquetes();
     }
 }
